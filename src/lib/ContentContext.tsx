@@ -5,8 +5,8 @@ import { FALLBACK_IMAGE, loadWordPress, WORDPRESS_URL } from "./wordpress";
 import { GUIDES_CATEGORY_SLUG } from "./guides";
 
 export type Category = { id: string; slug: string; name: string; blurb: string; image: string };
-export type Author = { id: string; slug: string; name: string; role: string; bio: string; image: string };
-export type Story = { slug: string; title: string; dek: string; categoryId: string; categoryIds?: string[]; image: string; authorId: string; date: string; readTime: number; pullQuote: string; body: string[]; bodyHtml?: string; wordpressId?: number; pluginFields?: boolean; featuredOrder?: number; specs: { label: string; value: string }[]; featured: boolean; hero: boolean; spotlight: boolean };
+export type Author = { id: string; slug: string; name: string; role: string; bio: string; image: string; publicName?: string; publicBio?: string; publicImage?: string };
+export type Story = { slug: string; title: string; dek: string; categoryId: string; categoryIds?: string[]; image: string; featuredImage?: string; featuredImageWidth?: number; featuredImageHeight?: number; authorId: string; date: string; publishedAt?: string; modifiedAt?: string; readTime: number; pullQuote: string; body: string[]; bodyHtml?: string; wordpressId?: number; pluginFields?: boolean; featuredOrder?: number; specs: { label: string; value: string }[]; featured: boolean; hero: boolean; spotlight: boolean };
 export type Signup = { email: string; consent: boolean; createdAt: string };
 export type SiteContent = { categories: Category[]; authors: Author[]; articles: Story[]; signups: Signup[] };
 

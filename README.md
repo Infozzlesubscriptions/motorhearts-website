@@ -29,3 +29,15 @@ Article, category, and author routes validate slugs on the server. Metadata, can
 With the production server running, run `pnpm test:ssr` in another terminal. It checks raw HTML (without executing JavaScript) for real listings, full article text, metadata, structured data, sitemap entries, and 404 responses. Set `TEST_ORIGIN` to test a deployed URL instead.
 
 Copy `.env.example` to `.env.local` to override the backend and canonical site URL. On Vercel, use the Next.js framework preset and set `NEXT_PUBLIC_WORDPRESS_URL` (replacing the old `VITE_WORDPRESS_URL` variable) and `NEXT_PUBLIC_SITE_URL`, then redeploy. The production WordPress backend and `https://www.motorhearts.com` are the defaults.
+
+## Dynamic AI content directories
+
+`/llms.txt` and `/llms-full.txt` are generated from the same public WordPress snapshot as the site, revalidated every 60 seconds on demand. Full implementation, optional authenticated publish/update/unpublish webhook setup, accuracy notes and tests: [docs/llms.md](docs/llms.md).
+
+## Structured data
+
+Public page templates render connected server-side JSON-LD graphs, using actual WordPress article dates, media and verified public author data. Coverage, missing-data behaviour, validation results and tests: [docs/structured-data.md](docs/structured-data.md).
+
+## Analytics and robots
+
+GA4 (`G-F2ZTZ2RTVH`) and the generated crawler policy are configured in the root layout and `src/app/robots.ts`. Setup, consent considerations and validation: [docs/analytics-robots.md](docs/analytics-robots.md).

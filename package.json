@@ -11,7 +11,13 @@
     "start": "next start --port 8080",
     "preview": "next start --port 8080",
     "typecheck": "tsc --noEmit",
-    "test:ssr": "node scripts/test-ssr.mjs"
+    "test:ssr": "node scripts/test-ssr.mjs",
+    "test:llms": "tsx --test tests/llms.test.ts",
+    "test:llms:live": "node scripts/test-llms.mjs",
+    "test:llms:cache": "node scripts/test-llms-cache.mjs",
+    "test:schema": "tsx --test tests/schema.test.ts",
+    "test:schema:live": "node scripts/test-schema.mjs",
+    "test:tracking-robots": "tsx --test tests/tracking-robots.test.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
@@ -77,8 +83,10 @@
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
     "globals": "^15.9.0",
     "postcss": "^8.4.47",
+    "schema-dts": "^1.1.5",
     "tailwindcss": "^3.4.11",
     "typescript": "^5.5.3",
+    "tsx": "^4.20.0",
     "typescript-eslint": "^8.0.1"
   }
 }

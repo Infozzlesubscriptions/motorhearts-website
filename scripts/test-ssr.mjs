@@ -42,9 +42,14 @@ const title = text(elements(article, node => node.name === "h1")[0]);
 assert.equal(text(elements(article, node => node.name === "title")[0]), `${title} — MotorHearts`);
 assert(elements(article, node => node.name === "meta" && node.attribs.name === "description")[0]?.attribs.content);
 assert.equal(elements(article, node => node.name === "link" && node.attribs.rel === "canonical")[0]?.attribs.href, `${site}${articlePath}`);
-const jsonLd = elements(article, node => node.name === "script" && node.attribs.type === "application/ld+json")[0];
-assert(jsonLd, "Article JSON-LD is present without JavaScript");
-const schema = JSON.parse(jsonLd.children.map(child => isText(child) ? child.data : "").join(""));
+const jsonLd = elements(article, node => node.name === "script" && node.attribs.type === "application/ld+json");
+assert(jsonLd.length, "Article JSON-LD is present without JavaScript");
+const nodes = jsonLd.flatMap(script => {
+  const data = JSON.parse(script.children.map(child => isText(child) ? child.data : "").join(""));
+  return data["@graph"] ?? [data];
+});
+const schema = nodes.find(node => node["@type"] === "Article");
+assert(schema);
 assert.equal(schema.headline, title);
 assert.equal(schema["@type"], "Article");
 assert(elements(article, node => node.name === "meta" && node.attribs.property === "og:type")[0]?.attribs.content === "article");

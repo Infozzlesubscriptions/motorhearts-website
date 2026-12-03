@@ -30,6 +30,7 @@ const sections: Record<string, { title: string; intro: string; body: string[] }>
       "The local editor and newsletter demo use browser localStorage on this device. Changes and signup entries are not sent to a server, shared CMS or email service. The newsletter form does not deliver email and does not create a real subscription.",
       "This is a browser-local demonstration, not a secure CMS. Anyone with access to this browser profile may view or change its local content. Do not enter secrets, confidential information or sensitive personal data. Clearing browser storage can remove saved content.",
       "Pages automatically load images hosted by Unsplash and fonts hosted by Google Fonts. When those resources load, your browser contacts the respective hosts, which may receive request and connection metadata. Navigation and optional share actions may also open third-party websites when you choose to use those links. This showcase policy is informational and is not legal assurance or legal advice.",
+      "The website uses Google Analytics to understand how visitors use its pages. Google may receive page URLs, device and browser information, and analytics identifiers, including cookies. The local newsletter form is separate from this analytics service.",
     ],
   },
 };
