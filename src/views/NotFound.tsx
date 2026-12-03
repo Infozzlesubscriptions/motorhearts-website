@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect } from "react";
 import { Link } from "@/lib/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -6,7 +8,6 @@ import SiteFooter from "@/components/SiteFooter";
 
 const NotFound = () => {
   useEffect(() => {
-    document.title = "Page not found — MotorHearts";
     window.scrollTo(0, 0);
   }, []);
 

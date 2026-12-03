@@ -6,14 +6,14 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import BrandIcons from "@/components/BrandIcons";
-import { ContentProvider } from "@/lib/ContentContext";
+import { ContentProvider, type SiteContent } from "@/lib/ContentContext";
 
-export default function Providers({ children }: { children: ReactNode }) {
+export default function Providers({ children, initialContent }: { children: ReactNode; initialContent: SiteContent }) {
   const [queryClient] = useState(() => new QueryClient());
   return <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <BrandIcons /><Toaster /><Sonner />
-      <ContentProvider>{children}</ContentProvider>
+      <ContentProvider initialContent={initialContent}>{children}</ContentProvider>
     </TooltipProvider>
   </QueryClientProvider>;
 }

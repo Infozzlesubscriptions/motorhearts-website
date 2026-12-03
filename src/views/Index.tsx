@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect } from "react";
 import { Link } from "@/lib/navigation";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
@@ -45,8 +47,6 @@ export default function Index() {
     } = useContent();
 
     useEffect(() => {
-        document.title = "MotorHearts — For the love of the drive";
-
         window.scrollTo({
             top: 0,
             behavior: "instant"

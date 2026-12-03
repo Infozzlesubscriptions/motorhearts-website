@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, type ReactNode } from "react";
 import { Link, Navigate, useParams } from "@/lib/navigation";
 import SiteHeader from "@/components/SiteHeader";
@@ -14,12 +16,7 @@ import { isPublicCategory } from "@/lib/categories";
 function ArchiveFrame({ title, intro, children }: { title: string; intro: string; children: ReactNode }) {
   const { loading } = useContent();
   useEffect(() => {
-    document.title = `${title} — MotorHearts`;
     window.scrollTo({ top: 0, behavior: "instant" });
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    const previous = meta?.content;
-    if (meta) meta.content = intro;
-    return () => { if (meta && previous !== undefined) meta.content = previous; };
   }, [title, intro]);
   return <>
     <SiteHeader />

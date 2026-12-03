@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect } from "react";
 import { Link, useParams } from "@/lib/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -21,30 +23,7 @@ export default function Article() {
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" });
-    document.title = article ? `${article.title} — MotorHearts` : "Story not found — MotorHearts";
-    if (!article) return;
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="description"]');
-    const previousDescription = meta?.content;
-    if (meta) meta.content = article.dek;
-    const structuredData = document.createElement("script");
-    structuredData.type = "application/ld+json";
-    structuredData.textContent = JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Article",
-      headline: article.title,
-      description: article.dek,
-      image: new URL(article.image, window.location.origin).href,
-      datePublished: article.date,
-      author: { "@type": "Person", name: author?.name, url: `${window.location.origin}/author/${author?.slug}` },
-      publisher: { "@type": "Organization", name: "MotorHearts" },
-      mainEntityOfPage: window.location.href,
-    });
-    document.head.appendChild(structuredData);
-    return () => {
-      structuredData.remove();
-      if (meta && previousDescription !== undefined) meta.content = previousDescription;
-    };
-  }, [article, author?.name, author?.slug]);
+  }, [slug]);
 
   if (loading) return <ContentLoadingPage />;
   if (!article && error) return <><SiteHeader /><main className="mx-auto min-h-[70vh] max-w-7xl px-5 pb-20 pt-32 sm:px-8 sm:pt-40"><ContentStatus /><h1 className="font-display text-3xl font-bold">This story could not be loaded.</h1><Link to="/articles" className="mt-5 inline-block text-primary">Return to the journal</Link></main><SiteFooter /></>;

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import type { Author, Category, SiteContent, Story } from "./ContentContext";
 import { categories as defaults, articles as samples } from "@/data/articles";
+import { htmlText } from "./html";
 
 export const WORDPRESS_URL = (process.env.NEXT_PUBLIC_WORDPRESS_URL?.trim() || "https://motorhearts.testingweblink.com").replace(/\/+$/, "");
 export const WORDPRESS_ADMIN = `${WORDPRESS_URL}/wp-admin/`;
@@ -11,9 +12,7 @@ export function imageUrl(value: unknown, fallback = FALLBACK_IMAGE): string {
   try { const url = new URL(value, `${WORDPRESS_URL}/`); return url.protocol === "https:" ? url.href : fallback; } catch { return fallback; }
 }
 export function plainText(html: string): string {
-  const document = new DOMParser().parseFromString(html, "text/html");
-  document.querySelectorAll("script,style,iframe,object").forEach(node => node.remove());
-  return (document.body.textContent ?? "").replace(/\s+/g, " ").trim();
+  return htmlText(html);
 }
 const rendered = z.object({ rendered: z.string() });
 const extra = z.record(z.unknown()).optional();
@@ -56,7 +55,7 @@ export async function loadWordPress(signal: AbortSignal): Promise<SiteContent> {
   const abort = () => timeout.abort();
   signal.addEventListener("abort", abort, { once: true });
   if (signal.aborted) timeout.abort();
-  const timer = window.setTimeout(abort, 25000);
+   const timer = setTimeout(abort, 25000);
   try {
     const [posts, terms] = await Promise.all([collection("posts", postSchema, timeout.signal), collection("categories", categorySchema, timeout.signal)]);
     const categories: Category[] = terms.map(term => {
@@ -89,5 +88,5 @@ export async function loadWordPress(signal: AbortSignal): Promise<SiteContent> {
       };
     });
     return { categories, authors: [...authors.values()], articles: stories, signups: [] };
-  } finally { window.clearTimeout(timer); signal.removeEventListener("abort", abort); }
+  } finally { clearTimeout(timer); signal.removeEventListener("abort", abort); }
 }

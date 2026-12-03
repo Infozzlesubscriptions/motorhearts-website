@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect } from "react";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -35,7 +37,6 @@ const sections: Record<string, { title: string; intro: string; body: string[] }>
 export default function InfoPage({ kind }: { kind: "about" | "editorial" | "privacy" }) {
   const page = sections[kind];
   useEffect(() => {
-    document.title = `${page.title} — MotorHearts`;
     window.scrollTo(0, 0);
   }, [page.title]);
   return <>

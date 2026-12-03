@@ -35,11 +35,11 @@ function loadSignups(): Signup[] {
 }
 type ContextValue = { content: SiteContent; save: (next: SiteContent) => void; loading: boolean; error: string; isFallback: boolean; refresh: () => void; refreshing: boolean; storageError: string };
 const ContentContext = createContext<ContextValue | null>(null);
-export function ContentProvider({ children }: { children: ReactNode }) {
+export function ContentProvider({ children, initialContent }: { children: ReactNode; initialContent: SiteContent }) {
   const [signups, setSignups] = useState<Signup[]>([]);
   useEffect(() => { setSignups(loadSignups()); }, []);
   const [storageError, setStorageError] = useState("");
-  const query = useQuery({ queryKey: ["motorhearts-wordpress", WORDPRESS_URL], queryFn: ({ signal }) => loadWordPress(signal), staleTime: 60000, refetchInterval: 300000, retry: 1, retryDelay: 1000 });
+  const query = useQuery({ queryKey: ["motorhearts-wordpress", WORDPRESS_URL], queryFn: ({ signal }) => loadWordPress(signal), initialData: initialContent, staleTime: 60000, refetchInterval: 300000, retry: 1, retryDelay: 1000 });
   const save = (next: SiteContent) => {
     // Editorial writes belong to WordPress. Only the existing local newsletter demo is stored here.
     if (!next.signups.every(entry => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(entry.email) && entry.consent === true && Number.isFinite(Date.parse(entry.createdAt)))) throw new Error("Invalid local newsletter entry.");

@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect } from "react";
 import { Link } from "@/lib/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -20,7 +22,6 @@ const concepts: { id: LogoConceptId; number: string; name: string; direction: st
 
 export default function BrandConcepts() {
   useEffect(() => {
-    document.title = "Three new logo concepts — MotorHearts";
     window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 

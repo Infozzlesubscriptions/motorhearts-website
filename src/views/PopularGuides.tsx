@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect } from "react";
 import ArticleCard from "@/components/ArticleCard";
 import { ContentLoadingPage, ContentStatus } from "@/components/ContentStatus";
@@ -13,7 +15,6 @@ export default function PopularGuides() {
     .sort((first, second) => second.date.localeCompare(first.date));
 
   useEffect(() => {
-    document.title = "Guides — MotorHearts";
     window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 

@@ -1,3 +1,5 @@
+"use client";
+
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@/lib/navigation";
 import SiteHeader from "@/components/SiteHeader";
@@ -17,7 +19,7 @@ export default function Editor() {
   const { content, save, loading, isFallback, refresh, refreshing, storageError } = useContent();
   const [tab, setTab] = useState<Tab>("articles");
   const [message, setMessage] = useState("");
-  useEffect(() => { document.title = "WordPress editor — MotorHearts"; window.scrollTo(0, 0); }, []);
+  useEffect(() => { window.scrollTo(0, 0); }, []);
   const live = !loading && !isFallback;
   const pluginDetected = live && content.articles.some(article => article.pluginFields);
   return <>
