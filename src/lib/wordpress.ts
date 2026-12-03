@@ -2,7 +2,7 @@ import { z } from "zod";
 import type { Author, Category, SiteContent, Story } from "./ContentContext";
 import { categories as defaults, articles as samples } from "@/data/articles";
 
-export const WORDPRESS_URL = (import.meta.env.VITE_WORDPRESS_URL?.trim() || "https://motorhearts.testingweblink.com").replace(/\/+$/, "");
+export const WORDPRESS_URL = (process.env.NEXT_PUBLIC_WORDPRESS_URL?.trim() || "https://motorhearts.testingweblink.com").replace(/\/+$/, "");
 export const WORDPRESS_ADMIN = `${WORDPRESS_URL}/wp-admin/`;
 export const WORDPRESS_REST_URL = `${WORDPRESS_URL}/wp-json/wp/v2`;
 export const FALLBACK_IMAGE = samples[0].image;
@@ -29,7 +29,7 @@ async function collection<S extends z.ZodTypeAny>(resource: string, schema: S, s
   const result: z.output<S>[] = [];
   for (let page = 1; ; page++) {
     const url = new URL(`${WORDPRESS_REST_URL}/${resource}`);
-    if (url.protocol !== "https:" || url.username || url.password || url.hash) throw new Error("Set VITE_WORDPRESS_URL to the HTTPS WordPress installation URL without credentials or a fragment.");
+    if (url.protocol !== "https:" || url.username || url.password || url.hash) throw new Error("Set NEXT_PUBLIC_WORDPRESS_URL to the HTTPS WordPress installation URL without credentials or a fragment.");
     url.searchParams.set("per_page", "100");
     url.searchParams.set("page", String(page));
     url.searchParams.set("context", "view");
@@ -84,7 +84,7 @@ export async function loadWordPress(signal: AbortSignal): Promise<SiteContent> {
         image: imageUrl(post._embedded?.["wp:featuredmedia"]?.[0]?.source_url, categories.find(category => category.id === categoryId)?.image ?? FALLBACK_IMAGE),
         authorId: id, date: post.date.slice(0, 10), readTime: Number(meta.read_time) > 0 ? Math.ceil(Number(meta.read_time)) : Math.max(1, Math.ceil(text.split(/\s+/).filter(Boolean).length / 220)),
         pullQuote: typeof meta.pull_quote === "string" ? plainText(meta.pull_quote) : "", body: [], bodyHtml: post.content.rendered,
-        specs: specs.success ? specs.data.filter(spec => spec.label && spec.value) : [], featured: meta.featured === true || post.sticky,
+        specs: specs.success ? specs.data.flatMap(spec => spec.label && spec.value ? [{ label: spec.label, value: spec.value }] : []) : [], featured: meta.featured === true || post.sticky,
         hero: meta.hero === true, spotlight: meta.spotlight === true, featuredOrder: Number(meta.featured_order) || 0,
       };
     });

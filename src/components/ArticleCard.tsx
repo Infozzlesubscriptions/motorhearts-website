@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/navigation";
 import { dateLabel, type Story, useContent } from "@/lib/ContentContext";
 import Reveal from "./Reveal";
 import EditorialImage from "./EditorialImage";

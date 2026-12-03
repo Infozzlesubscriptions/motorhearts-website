@@ -1,10 +1,14 @@
-import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "@/lib/navigation";
 import { useContent } from "@/lib/ContentContext";
 import Logo from "./Logo";
 import { isPublicCategory } from "@/lib/categories";
 
 export default function SiteFooter() {
   const { content } = useContent();
+  const { pathname } = useLocation();
+  const [shareUrl, setShareUrl] = useState("");
+  useEffect(() => { setShareUrl(window.location.href); }, [pathname]);
   return <footer className="border-t border-border">
     <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 sm:py-16">
       <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
@@ -32,9 +36,9 @@ export default function SiteFooter() {
         <div>
           <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Share MotorHearts</p>
           <div className="flex flex-col gap-3 text-sm">
-            <a target="_blank" rel="noreferrer" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}`}>Share to Facebook</a>
-            <a target="_blank" rel="noreferrer" href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(window.location.href)}&text=${encodeURIComponent("MotorHearts — automotive stories")}`}>Share to X</a>
-            <a target="_blank" rel="noreferrer" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}`}>Share to LinkedIn</a>
+            <a target="_blank" rel="noreferrer" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}>Share to Facebook</a>
+            <a target="_blank" rel="noreferrer" href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent("MotorHearts — automotive stories")}`}>Share to X</a>
+            <a target="_blank" rel="noreferrer" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(shareUrl)}`}>Share to LinkedIn</a>
           </div>
         </div>
       </div>

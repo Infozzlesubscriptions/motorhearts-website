@@ -18,12 +18,12 @@ React stays on Vercel. WordPress stays on Hestia. Do not copy React to Hestia, m
 In the existing MotorHearts Vercel project, set this public build variable in Project Settings → Environment Variables:
 
 ```env
-VITE_WORDPRESS_URL=https://motorhearts.testingweblink.com
+NEXT_PUBLIC_WORDPRESS_URL=https://motorhearts.testingweblink.com
 ```
 
 Use the Vite framework preset and dist output directory. Keep deploying this React repository to the existing Vercel project. The existing vercel.json provides the SPA rewrite for direct /article/..., /category/... and /editor visits. Redeploy after changing source or environment variables. Vite embeds environment variables at build time; an .env file uploaded to WordPress does not update React.
 
-The app also defaults to this exact backend when the variable is absent. Remove any older Vercel override pointing to a proposed cms subdomain or the frontend itself. Use only the WordPress base URL, not /wp-admin or /wp-json. No frontend origin variable, application password or API key is required. Never put WordPress credentials or secrets in VITE_ variables: they are public bundle values.
+The app also defaults to this exact backend when the variable is absent. Remove any older Vercel override pointing to a proposed cms subdomain or the frontend itself. Use only the WordPress base URL, not /wp-admin or /wp-json. No frontend origin variable, application password or API key is required. Never put WordPress credentials or secrets in NEXT_PUBLIC_ variables: they are public bundle values.
 
 ## Install or update MotorHearts Content 1.1.0
 

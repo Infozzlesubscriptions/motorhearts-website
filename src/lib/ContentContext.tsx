@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { articles as samples, categories as categoryDefaults } from "@/data/articles";
 import { FALLBACK_IMAGE, loadWordPress, WORDPRESS_URL } from "./wordpress";
@@ -36,7 +36,8 @@ function loadSignups(): Signup[] {
 type ContextValue = { content: SiteContent; save: (next: SiteContent) => void; loading: boolean; error: string; isFallback: boolean; refresh: () => void; refreshing: boolean; storageError: string };
 const ContentContext = createContext<ContextValue | null>(null);
 export function ContentProvider({ children }: { children: ReactNode }) {
-  const [signups, setSignups] = useState(loadSignups);
+  const [signups, setSignups] = useState<Signup[]>([]);
+  useEffect(() => { setSignups(loadSignups()); }, []);
   const [storageError, setStorageError] = useState("");
   const query = useQuery({ queryKey: ["motorhearts-wordpress", WORDPRESS_URL], queryFn: ({ signal }) => loadWordPress(signal), staleTime: 60000, refetchInterval: 300000, retry: 1, retryDelay: 1000 });
   const save = (next: SiteContent) => {

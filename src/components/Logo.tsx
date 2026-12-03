@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link } from "@/lib/navigation";
 
 const Logo = ({ className = "" }: { className?: string }) => (
   <Link
